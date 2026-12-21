@@ -1,84 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useApp } from '../store'
 import './Preloader.css'
 
-/**
- * Boot screen. Counts to 100 (gated on real window load + a minimum beat),
- * then reveals ENTER — the click that unlocks the AudioContext.
- */
-export default function Preloader() {
+const BOOT_DURATION = 1400
+const LOAD_TIMEOUT = 4500
+const REVEAL_DURATION = 850
+
+export default function Preloader({ reduced }: { reduced: boolean }) {
   const entered = useApp((s) => s.entered)
   const enter = useApp((s) => s.enter)
   const [progress, setProgress] = useState(0)
-  const [ready, setReady] = useState(false)
   const [gone, setGone] = useState(false)
-  const loadedRef = useRef(false)
 
   useEffect(() => {
-    const onLoad = () => (loadedRef.current = true)
-    if (document.readyState === 'complete') loadedRef.current = true
-    else window.addEventListener('load', onLoad)
+    if (entered) return
+    if (reduced) {
+      enter()
+      return
+    }
 
     const start = performance.now()
-    let raf = 0
     const step = (now: number) => {
       const elapsed = now - start
-      // ease toward 92% on a timer; only pass it once the page really loaded
-      const cap = loadedRef.current ? 100 : 92
-      const target = Math.min(cap, (elapsed / 1400) * 100)
-      setProgress((p) => {
-        const next = p + (target - p) * 0.12
-        return next > 99.2 ? 100 : next
-      })
-      raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-    // rAF stalls in hidden tabs — make sure the site is ready when the user returns
-    const iv = window.setInterval(() => {
-      if (loadedRef.current && performance.now() - start > 1600) {
+      const loaded = document.readyState === 'complete'
+      // A slow subresource shouldn't keep the page covered indefinitely.
+      if (elapsed >= BOOT_DURATION && (loaded || elapsed >= LOAD_TIMEOUT)) {
         setProgress(100)
-        window.clearInterval(iv)
+        enter()
+        return
       }
-    }, 400)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.clearInterval(iv)
-      window.removeEventListener('load', onLoad)
+      setProgress(Math.max(0, Math.min(92, (elapsed / BOOT_DURATION) * 100)))
+      frame = requestAnimationFrame(step)
     }
-  }, [])
-
-  useEffect(() => {
-    if (progress >= 100 && !ready) setReady(true)
-  }, [progress, ready])
+    let frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [enter, entered, reduced])
 
   useEffect(() => {
     if (!entered) return
-    const t = window.setTimeout(() => setGone(true), 900)
-    return () => window.clearTimeout(t)
+    const timer = window.setTimeout(() => setGone(true), REVEAL_DURATION)
+    return () => window.clearTimeout(timer)
   }, [entered])
 
-  if (gone) return null
+  if (reduced || gone) return null
 
   return (
-    <div className={`preloader ${entered ? 'is-leaving' : ''}`} role="dialog" aria-label="Loading">
-      <div className="preloader-inner">
-        <div className="preloader-mark" aria-hidden="true">
-          AT<span>/</span>
-        </div>
-        {!ready ? (
-          <div className="preloader-progress mono-label">
-            <span className="preloader-num">{Math.floor(progress).toString().padStart(3, '0')}</span>
-            <span className="preloader-bar">
-              <span className="preloader-bar-fill" style={{ transform: `scaleX(${progress / 100})` }} />
-            </span>
-            BOOTING
-          </div>
-        ) : (
-          <button className="btn btn-solid preloader-enter" onClick={enter} data-sfx="none">
-            Enter ↵
-          </button>
-        )}
-        <p className="preloader-hint mono-label">sound on recommended</p>
+    <div
+      className={`preloader env-light${entered ? ' is-leaving' : ''}`}
+      style={{ transitionDuration: `${REVEAL_DURATION}ms` }}
+      role="status"
+      aria-label="Loading portfolio"
+      aria-hidden={entered}
+    >
+      <div className="preloader-mark" aria-hidden="true">
+        <span>AT</span><span>/</span>
+      </div>
+      <div className="preloader-progress mono-label" aria-hidden="true">
+        <span className="preloader-num">{Math.floor(progress).toString().padStart(3, '0')}</span>
+        <span className="preloader-bar">
+          <span className="preloader-bar-fill" style={{ transform: `scaleX(${progress / 100})` }} />
+        </span>
+        BOOTING
       </div>
     </div>
   )

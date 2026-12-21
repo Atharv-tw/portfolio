@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { archive, featured, person, projects } from '../content/resume'
 import { initSmoothScroll, destroySmoothScroll } from '../lib/smoothScroll'
 import { usePrefersReducedMotion } from '../lib/hooks'
-import { unlockAudio } from '../audio/synth'
 import SoundFX from '../audio/SoundFX'
 import CommandPalette from '../components/CommandPalette'
 import Cursor from '../components/Cursor'
@@ -60,21 +59,6 @@ export default function ProjectsPage() {
     return () => {
       window.removeEventListener('hashchange', fromHash)
       unsubscribe()
-    }
-  }, [])
-
-  // there is no preloader here to click through, so the first touch of the page wakes the audio
-  useEffect(() => {
-    const wake = () => {
-      unlockAudio()
-      window.removeEventListener('pointerdown', wake, true)
-      window.removeEventListener('keydown', wake, true)
-    }
-    window.addEventListener('pointerdown', wake, true)
-    window.addEventListener('keydown', wake, true)
-    return () => {
-      window.removeEventListener('pointerdown', wake, true)
-      window.removeEventListener('keydown', wake, true)
     }
   }, [])
 

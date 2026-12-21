@@ -43,7 +43,7 @@ export default function App() {
       <Environment />
       <SectionSpy />
       <EasterEggs />
-      <Preloader />
+      <Preloader reduced={reduced} />
       <Nav />
       <Speech />
       <main>

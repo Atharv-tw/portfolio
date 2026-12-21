@@ -5,7 +5,7 @@ import { today, type Day } from './lib/week'
 export type BotMood = 'idle' | 'happy' | 'dizzy' | 'sleep' | 'wave' | 'flip' | 'party'
 
 interface AppState {
-  /** user clicked Enter on the preloader (also unlocks audio) */
+  /** the home page has started revealing its content */
   entered: boolean
   enter: () => void
   muted: boolean

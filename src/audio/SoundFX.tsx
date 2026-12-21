@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { setSfxMuted, sfx, unlockAudio, type SfxName } from './synth'
+import { onProjectsPage } from '../lib/page'
 import { useApp } from '../store'
 
 const INTERACTIVE = 'a, button, [role="button"], [data-sfx]'
 
 /**
- * Global sound side-effects: unlocks audio on Enter, syncs mute,
+ * Global sound side-effects: unlocks audio on first activation, syncs mute,
  * and plays click/hover for every interactive element via delegation.
  */
 export default function SoundFX() {
-  const entered = useApp((s) => s.entered)
   const muted = useApp((s) => s.muted)
   const lastHover = useRef(0)
 
@@ -18,12 +18,18 @@ export default function SoundFX() {
   }, [muted])
 
   useEffect(() => {
-    if (!entered) return
-    unlockAudio()
-    sfx.powerOn()
-  }, [entered])
+    const stopListeningForActivation = () => {
+      document.removeEventListener('click', wakeAudio, true)
+      document.removeEventListener('keydown', wakeAudio, true)
+    }
 
-  useEffect(() => {
+    function wakeAudio(e: Event) {
+      if (!e.isTrusted || navigator.userActivation?.isActive === false) return
+      unlockAudio()
+      if (!onProjectsPage) sfx.powerOn()
+      stopListeningForActivation()
+    }
+
     const resolveTarget = (e: Event) => {
       const el = e.target
       if (!(el instanceof Element)) return null
@@ -50,9 +56,12 @@ export default function SoundFX() {
       sfx.hover()
     }
 
+    document.addEventListener('click', wakeAudio, true)
+    document.addEventListener('keydown', wakeAudio, true)
     document.addEventListener('click', onClick, true)
     document.addEventListener('pointerover', onOver, true)
     return () => {
+      stopListeningForActivation()
       document.removeEventListener('click', onClick, true)
       document.removeEventListener('pointerover', onOver, true)
     }

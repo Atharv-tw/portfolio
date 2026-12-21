@@ -113,7 +113,7 @@ To change where the page gets dark, change the `data-env` values. To pin an elem
 
 ## Nice to know
 
-- **Sound** unlocks on the preloader's *Enter* click (browser autoplay policy). Mute toggle in the nav persists in `localStorage`.
+- **Sound** unlocks on the first click or keypress. The mute toggle in the nav persists in `localStorage`.
 - **Checking a looping visual:** in `npm run dev`, `?motion=reduced&t=6.5` freezes every project visual at that second of its loop.
 - **Reduced motion**: the site honors `prefers-reduced-motion` — no smooth scroll, static reveals, and the robot holds still instead of animating. Override with `?motion=full` or `?motion=reduced`.
 - **Easter eggs**: `Ctrl/⌘ + K` command palette (jump, open a project, copy email, bot tricks) · Konami code (↑↑↓↓←→←→BA) · click the bot · spam-click the bot · leave it alone for 30s.

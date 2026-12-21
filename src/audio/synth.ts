@@ -147,7 +147,7 @@ export const sfx = {
     tone({ from: 659.25, dur: 0.09, peak: 0.15, delay: 0.08 })
     tone({ from: 783.99, dur: 0.18, peak: 0.17, delay: 0.16 })
   },
-  /** site boot after Enter */
+  /** first interaction on the home page */
   powerOn() {
     tone({ from: 180, to: 720, dur: 0.35, peak: 0.15 })
     tone({ from: 880, to: 1760, dur: 0.22, peak: 0.09, delay: 0.3 })

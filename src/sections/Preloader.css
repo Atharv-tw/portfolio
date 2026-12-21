@@ -1,41 +1,76 @@
+@property --preloader-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 .preloader {
   position: fixed;
   inset: 0;
   z-index: var(--z-preloader);
   display: grid;
   place-items: center;
-  background: var(--bg);
-  transition: opacity 0.7s var(--ease-inout), visibility 0.7s;
+  background: var(--paper);
+  mask-image: radial-gradient(circle at center, transparent var(--preloader-radius), #000 var(--preloader-radius));
+  transition-property: --preloader-radius;
+  transition-timing-function: var(--ease-inout);
 }
 
 .preloader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.preloader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.2rem;
+  /* A radius just over half the largest possible viewport diagonal clears every corner. */
+  --preloader-radius: 72vmax;
+  pointer-events: none;
 }
 
 .preloader-mark {
+  display: flex;
+  overflow: hidden;
   font-family: var(--font-display);
   font-weight: 760;
   font-size: clamp(3rem, 8vw, 5.5rem);
   letter-spacing: -0.03em;
   line-height: 1;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
 }
 
 .preloader-mark span {
+  animation: preloader-mark-in 0.65s var(--ease-out) both;
+}
+
+.preloader-mark span + span {
   color: var(--accent);
+  animation-delay: 0.1s;
+}
+
+@keyframes preloader-mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(75%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preloader.is-leaving .preloader-mark {
+  opacity: 0;
+  transform: scale(0.92);
 }
 
 .preloader-progress {
+  position: absolute;
+  inset-inline: 1rem;
+  top: calc(50% + clamp(2.75rem, 7vw, 4.75rem));
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.preloader.is-leaving .preloader-progress {
+  opacity: 0;
 }
 
 .preloader-num {
@@ -56,24 +91,4 @@
   inset: 0;
   background: var(--ink);
   transform-origin: left center;
-}
-
-.preloader-enter {
-  animation: preloader-pop 0.5s var(--ease-bounce) both;
-}
-
-@keyframes preloader-pop {
-  from {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.preloader-hint {
-  font-size: 0.62rem;
-  color: var(--ink-faint);
 }
