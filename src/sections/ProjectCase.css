@@ -161,6 +161,63 @@
   background: #000;
 }
 
+/*
+ * The demo and the live visual in one row. Each grows by its own aspect
+ * ratio, which is what makes their heights match.
+ */
+.case-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.8rem, 1.4vw, 1.2rem);
+}
+
+.case-pair > .case-media {
+  flex: 1.7778 1 0;
+  min-width: 0;
+}
+
+.case-pair > .case-visual {
+  flex-grow: 1.1765;
+}
+
+.case-pair > .case-visual .case-media-frame {
+  aspect-ratio: 4 / 3.4;
+}
+
+/* an upright demo sets the height, and the visual takes the width that is left */
+.case-pair.is-tall .case-media-frame {
+  height: min(72svh, 38rem);
+  aspect-ratio: auto;
+}
+
+.case-pair.is-tall > .case-media:not(.case-visual) {
+  flex: none;
+  width: calc(min(72svh, 38rem) * 0.8);
+}
+
+.case-pair.is-tall > .case-visual {
+  flex: 1 1 0;
+}
+
+@media (max-width: 980px) {
+  .case-pair {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .case-pair > .case-media,
+  .case-pair.is-tall > .case-media:not(.case-visual) {
+    flex: none;
+    width: 100%;
+  }
+  .case-pair.is-tall .case-media-frame {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .case-pair.is-tall > .case-visual .case-media-frame {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
 /* a screenshot keeps its own shape: the frame wraps it instead of cropping it */
 .case-media-frame.has-still {
   aspect-ratio: auto;
