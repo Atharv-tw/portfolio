@@ -27,7 +27,9 @@ function youtubeEmbed(id: string, autoplay: boolean) {
  *
  * Plays the project's demo, silent and on a loop, when it has one. Without a
  * video the first screenshot stands here; with neither, the project's live
- * visual does, and says plainly that it is an illustration. In resume.ts:
+ * visual does, and says plainly that it is an illustration. A featured project
+ * with a video shows both, side by side: its card has only the video, so this is
+ * where its live visual is seen. In resume.ts:
  *   media: { youtube: '<video id>' }                    a YouTube video
  *   media: { video: '/videos/<id>.mp4', poster: '…' }   a file in public/videos/
  *   media: { shots: [{ src: '/shots/<id>/…', alt }] }   screenshots
@@ -37,8 +39,9 @@ export default function ProjectMedia({ project }: { project: Project }) {
   const reduced = usePrefersReducedMotion()
   const footage = Boolean(youtube || video)
   const still = footage ? undefined : stageShot(project)
+  const paired = footage && project.tier === 'featured'
 
-  return (
+  const stage = (
     <figure className="case-media">
       <div
         className={`case-media-frame${footage ? ' has-footage' : ''}${still ? ' has-still' : ''}${tall ? ' is-tall' : ''}`}
@@ -93,5 +96,18 @@ export default function ProjectMedia({ project }: { project: Project }) {
         )
       )}
     </figure>
+  )
+  if (!paired) return stage
+
+  return (
+    <div className={`case-pair${tall ? ' is-tall' : ''}`}>
+      {stage}
+      <figure className="case-media case-visual">
+        <div className="case-media-frame" data-motif={project.motif}>
+          <Motif project={project} />
+        </div>
+        <figcaption className="case-media-note mono-label">The idea, animated — illustrative visual</figcaption>
+      </figure>
+    </div>
   )
 }
