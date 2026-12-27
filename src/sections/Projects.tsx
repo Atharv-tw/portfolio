@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { featured } from '../content/resume'
 import Awaiting from '../components/Awaiting'
+import CardVideo, { hasFootage } from '../components/CardVideo'
 import RiseText from '../components/RiseText'
 import ScrambleText from '../components/ScrambleText'
 import Motif from '../components/motifs/Motif'
@@ -147,10 +148,20 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="project-visual" data-motif={p.motif}>
-                  <Motif project={p} />
-                  <div className="project-seat" data-bot-seat={p.id} aria-hidden="true" />
-                </div>
+                {hasFootage(p) ? (
+                  // the demo plays here and the live visual is inside the project; he stands clear of the picture
+                  <div className={`project-visual has-footage${p.media.tall ? ' is-tall' : ''}`}>
+                    <div className="project-seat" data-bot-seat={p.id} aria-hidden="true" />
+                    <div className="project-screen">
+                      <CardVideo project={p} />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="project-visual" data-motif={p.motif}>
+                    <Motif project={p} />
+                    <div className="project-seat" data-bot-seat={p.id} aria-hidden="true" />
+                  </div>
+                )}
               </div>
             </div>
           </article>
