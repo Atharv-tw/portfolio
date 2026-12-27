@@ -33,7 +33,7 @@ function youtubeEmbed(id: string, autoplay: boolean) {
  *   media: { shots: [{ src: '/shots/<id>/…', alt }] }   screenshots
  */
 export default function ProjectMedia({ project }: { project: Project }) {
-  const { youtube, video, poster, credit } = project.media
+  const { youtube, video, poster, tall, credit } = project.media
   const reduced = usePrefersReducedMotion()
   const footage = Boolean(youtube || video)
   const still = footage ? undefined : stageShot(project)
@@ -41,7 +41,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
   return (
     <figure className="case-media">
       <div
-        className={`case-media-frame${footage ? ' has-footage' : ''}${still ? ' has-still' : ''}`}
+        className={`case-media-frame${footage ? ' has-footage' : ''}${still ? ' has-still' : ''}${tall ? ' is-tall' : ''}`}
         data-motif={project.motif}
       >
         {youtube ? (

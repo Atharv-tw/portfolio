@@ -40,7 +40,7 @@ export const person = {
   openTo: ['Internships', 'Freelance work', 'Ambitious ideas', 'Collaborations'],
 } as const
 
-export type ProjectMotif = 'radar' | 'depth' | 'forecast' | 'orbit' | 'arcade' | 'deck' | 'vault' | 'sequence' | 'civic' | 'memory'
+export type ProjectMotif = 'radar' | 'depth' | 'forecast' | 'orbit' | 'arcade' | 'deck' | 'vault' | 'sequence' | 'civic' | 'memory' | 'assistant'
 
 export interface ProjectResult {
   /** the big part: "~70%", "8", "36 h" */
@@ -110,12 +110,13 @@ export interface Project {
    * Demo footage and screenshots.
    *   youtube: the video id (the part after youtu.be/). Plays muted, on a loop.
    *   video:   or a file of your own: '/videos/onyx.mp4' in `public/videos/`
+   *   tall:    the `video` is upright, so a narrow screen gives it an upright frame
    *   credit:  who made the voice or music in `video`, shown under it
    *   shots:   screenshots: files in `public/shots/<id>/`, listed here; `tall: true` for phone screens
    * With no video, the first screenshot takes the big stage in the modal. With
    * neither, the modal shows the live visual in its place.
    */
-  media: { youtube?: string; video?: string; poster?: string; credit?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
+  media: { youtube?: string; video?: string; poster?: string; tall?: boolean; credit?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
 }
 
 export const projects: Project[] = [
@@ -387,12 +388,85 @@ export const projects: Project[] = [
     media: { youtube: '9HpoNZa3afw' },
   },
   {
-    id: 'onyx',
+    id: 'amigo',
     index: '04',
+    name: 'Amigo',
+    kind: 'Personal OS with an on-device agent',
+    year: '2026',
+    tier: 'featured',
+    building: true,
+    accent: '#3d8bff',
+    stage: '#040b1a',
+    motif: 'assistant',
+    statement: 'A personal OS that runs on my phone.',
+    summary:
+      'A 2B model on the phone reads a messy request, picks the right tool and fills in the details. When something is unclear, it asks.',
+    overview: [
+      'Most assistants send every request to a large model in the cloud. NVIDIA researchers argue that small language models are the future of agentic AI, and Amigo is my test of that on my own phone.',
+      'It is a personal OS across an Android phone and a Linux laptop: tasks, diary, goals, email and phone control in one place, with one memory behind all of it. Gemma 4 E2B, a 2B model, runs on the phone and turns what I say, often half in Hindi, into the right action.',
+      'I fine-tuned that model for this one job. The tuned version does better on my main test but still gets some actions wrong, so the untuned model stays the default while I keep improving it.',
+    ],
+    built: [
+      'The Android app in Kotlin and Compose: a floating assistant over every app, with voice, tasks, habits, a diary and tools that operate the phone.',
+      'An on-device agent: one small model reads the request, picks a tool, fills in the details, and asks when a detail is missing. Phone commands work with the laptop off.',
+      'A fine-tuning pipeline: two larger open models write the requests, bad examples are filtered out, a LoRA adapter is trained on a free Kaggle GPU, and the result is converted to a 2.3 GB file for the phone.',
+      'Held-out tests from my real use, never uploaded and never trained on, with a rule that a tuned model replaces the default only at zero wrong actions.',
+      'A separate memory that the phone, the laptop and my coding agents share. Personal records are not trained into the model, and every record keeps its date and source.',
+      'A Python hub that connects the devices and a native Linux desktop app. Calls, messages and deletes ask me first.',
+    ],
+    why: 'A small model that does one job well can live on the device, answer without a network and keep a request private. The open question is how far a model this small can go.',
+    results: [
+      { value: '68 → 83%', label: 'right tool and right details after fine-tuning, on 53 held-out requests' },
+      { value: '10 → 6', label: 'wrong actions on the same 53 requests' },
+      { value: '0', label: 'made-up sources across 91 memory questions' },
+      { value: '2.3 GB', label: 'model file, running fully on the phone' },
+      { value: '10K+', label: 'training examples, with requests written by two larger open models' },
+    ],
+    deep: [
+      {
+        title: 'The model',
+        specs: [
+          { label: 'Base', value: 'Gemma 4 E2B, run on the phone with LiteRT-LM' },
+          { label: 'Job', value: 'Read a request in English or Hinglish, pick one tool, fill in its details, or ask' },
+          { label: 'Fine-tuning', value: 'LoRA, rank 16, on a free Kaggle T4 GPU' },
+          { label: 'Teachers', value: 'Gemma 4 26B and Qwen3.6 27B wrote the training requests' },
+          { label: 'Phone', value: 'Galaxy S24 FE' },
+        ],
+      },
+      {
+        title: 'Held-out requests from real use',
+        table: {
+          head: ['53 requests', 'Untuned', 'Fine-tuned'],
+          rows: [
+            ['Right tool', '39', '45'],
+            ['Right tool and details', '36 (68%)', '44 (83%)'],
+            ['Asks when unclear, of 5', '2', '4'],
+            ['Wrong actions', '10', '6'],
+            ['Middle response time', '3.0 s', '3.4 s'],
+          ],
+          note: 'Measured on the phone. None of these requests is in the training data.',
+        },
+        points: [
+          'On a later set of only 10 new requests the untuned model did better, 9 right against 7. That is why the tuned one is not the default yet.',
+        ],
+      },
+    ],
+    topics: ['Gemma 4 E2B', 'Fine-tuning (LoRA)', 'On-device AI', 'Kotlin', 'Jetpack Compose', 'LiteRT-LM', 'Python', 'FastAPI', 'Supabase', 'MCP'],
+    links: { repo: '', live: '', caseStudy: '' },
+    media: {
+      video: '/videos/amigo.mp4',
+      poster: '/videos/amigo.webp',
+      tall: true,
+      credit: 'Voice and sound effects by ElevenLabs',
+    },
+  },
+  {
+    id: 'onyx',
+    index: '05',
     name: 'Onyx',
     kind: 'AI-powered cybersecurity',
     year: '2026',
-    tier: 'featured',
+    tier: 'archive',
     accent: '#f2364b',
     stage: '#17060a',
     motif: 'radar',
@@ -423,7 +497,7 @@ export const projects: Project[] = [
   },
   {
     id: 'vault-app',
-    index: '05',
+    index: '06',
     name: 'Vault app',
     kind: 'Diary, day planner and agent memory',
     year: '2026',
@@ -489,7 +563,7 @@ export const projects: Project[] = [
   },
   {
     id: 'health-companion',
-    index: '06',
+    index: '07',
     name: 'AI Health Companion',
     kind: 'Multi-agent AI for health',
     year: '2026',
@@ -529,7 +603,7 @@ export const projects: Project[] = [
   },
   {
     id: 'finstar',
-    index: '07',
+    index: '08',
     name: 'Finstar',
     kind: 'Gamified finance education for teens',
     year: '2025',
@@ -562,7 +636,7 @@ export const projects: Project[] = [
   },
   {
     id: 'codeswipe',
-    index: '08',
+    index: '09',
     name: 'Codeswipe',
     kind: 'Swipe-based developer collaboration platform',
     year: '2025',
@@ -602,7 +676,7 @@ export const projects: Project[] = [
   },
   {
     id: 'healthvault',
-    index: '09',
+    index: '10',
     name: 'HealthVault',
     kind: 'Zero-knowledge encrypted health records',
     year: '2025',
@@ -636,7 +710,7 @@ export const projects: Project[] = [
   },
   {
     id: 'outreach',
-    index: '10',
+    index: '11',
     name: 'Outreach',
     kind: 'Personal cold email, with limits built in',
     year: '2026',
@@ -677,7 +751,7 @@ export const projects: Project[] = [
   },
   {
     id: 'civic-setu',
-    index: '11',
+    index: '12',
     name: 'Civic Setu',
     kind: 'Civic issue reporting for Jharkhand',
     year: '2025',
@@ -725,31 +799,25 @@ export interface NowItem {
 
 /** What I am working on right now. Keep it short. */
 export const now: { updated: string; items: NowItem[] } = {
-  updated: 'November 2026',
+  updated: 'December 2026',
   items: [
     {
       id: 'agentchat',
       name: 'Agentchat',
-      line: 'A group chat workspace for teams and their agents.',
+      line: 'One dashboard, one memory, one context: five agents collaborating and working together.',
       projectId: '',
     },
     {
-      id: 'personal-agents',
-      name: 'Personal agents',
-      line: 'Context, memory and personalisation for agents, so each one knows who it works for.',
-      projectId: 'vault',
+      id: 'amigo',
+      name: 'Amigo',
+      line: 'My personal OS, with a 2B personal agent on the phone. Specialising a small language model by fine-tuning it.',
+      projectId: 'amigo',
     },
     {
-      id: 'okeanos',
-      name: 'OKEANOS',
-      line: 'Satellite ocean intelligence. Reconstructing subsurface temperature from the surface.',
-      projectId: 'okeanos',
-    },
-    {
-      id: 'netwm',
-      name: 'NETWM',
-      line: 'A world model for network attack forecasting.',
-      projectId: 'netwm',
+      id: 'vault',
+      name: 'Vault',
+      line: 'Memory and a second brain, shared by me and my agents.',
+      projectId: 'vault-app',
     },
   ],
 }
@@ -897,4 +965,4 @@ export const sections = [
 export type SectionId = (typeof sections)[number]['id']
 
 /** Where the bot can be: any section, or inside one of the featured projects. */
-export type SceneId = SectionId | 'onyx' | 'okeanos' | 'netwm' | 'vault'
+export type SceneId = SectionId | 'okeanos' | 'vault' | 'netwm' | 'amigo'

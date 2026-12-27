@@ -28,10 +28,10 @@ const ORANGE = '#ff6a17'
 export const SCENES: Partial<Record<SceneId, SceneState>> = {
   hero: { mood: 'confident', pose: 'stand', prop: 'none', eye: WARM, tip: ORANGE },
   about: { mood: 'listening', pose: 'sit', prop: 'notes', eye: WARM, tip: ORANGE },
-  onyx: { mood: 'focus', pose: 'stand', prop: 'scan', eye: '#ff4a5e', tip: '#ff4a5e' },
   okeanos: { mood: 'idle', pose: 'float', prop: 'bubbles', eye: '#7fd3ea', tip: '#3fa7c4' },
   netwm: { mood: 'alert', pose: 'stand', prop: 'pulse', eye: '#ffc04d', tip: '#f5a524' },
   vault: { mood: 'calm', pose: 'sit', prop: 'none', eye: '#ff9a6e', tip: '#f2541b' },
+  amigo: { mood: 'listening', pose: 'stand', prop: 'none', eye: '#9cc6ff', tip: '#3d8bff' },
   outside: { mood: 'happy', pose: 'dribble', prop: 'ball', eye: WARM, tip: ORANGE },
   contact: { mood: 'happy', pose: 'wave', prop: 'none', eye: WARM, tip: ORANGE },
 }

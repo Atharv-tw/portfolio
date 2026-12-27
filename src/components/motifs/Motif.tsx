@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Project } from '../../content/resume'
 import Arcade from './Arcade'
+import Assistant from './Assistant'
 import Civic from './Civic'
 import Depth from './Depth'
 import Forecast from './Forecast'
@@ -35,5 +36,7 @@ export default function Motif({ project }: { project: Project }): ReactNode {
       return <Civic accent={project.accent} />
     case 'memory':
       return <Memory accent={project.accent} />
+    case 'assistant':
+      return <Assistant accent={project.accent} />
   }
 }

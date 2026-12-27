@@ -500,6 +500,9 @@
   .case-media-frame.has-footage {
     aspect-ratio: 16 / 9;
   }
+  .case-media-frame.is-tall {
+    aspect-ratio: 4 / 5;
+  }
   .case-media-frame.has-still {
     aspect-ratio: auto;
   }
