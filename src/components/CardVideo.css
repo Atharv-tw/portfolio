@@ -1,0 +1,40 @@
+.card-video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.card-video video,
+.card-video-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/*
+ * YouTube picks the stream by the size of its player, so the player is laid
+ * out at twice the frame and scaled back: sharp text instead of 360p.
+ * It takes no pointer: a click on the footage opens the project, like the rest
+ * of the card.
+ */
+.card-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.card-video iframe.is-showing {
+  opacity: 1;
+}
