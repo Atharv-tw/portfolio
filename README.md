@@ -10,7 +10,7 @@ An interactive portfolio that starts on warm white and ends on black, with a sma
 
 - **One background, driven by scroll.** The page moves from paper to near-black as you go down. Colour belongs to the projects, not to the site.
 - **A robot with a part in every scene.** He is modelled and textured in Blender, wears a different outfit every day of the week, stands in a small set of his own in each scene, does things on his own between your moves, and his face is drawn on a canvas with twenty expressions.
-- **Four featured projects as pinned, stacking stages**, each with a self-running visual drawn on a 2D canvas, and a full write-up in a modal: demo video, what was built, results and, for the ML projects, the model details.
+- **Four featured projects as pinned, stacking stages**, each playing its demo video, and a full write-up in a modal: the demo again with a self-running visual drawn on a 2D canvas beside it, what was built, results and, for the ML projects, the model details.
 - **No audio files.** Every sound is synthesized at runtime with the Web Audio API.
 - **Readable without JavaScript.** The build writes the whole page into static HTML for search engines, AI crawlers and link previews.
 - **Reduced motion is respected**, and there is a command palette on `Ctrl/⌘ + K`.
@@ -42,6 +42,7 @@ The rest of this file is the working guide to the codebase.
 | Design tokens (ink, accent, type, z-layers) | `src/styles/tokens.css` |
 | The paper → void background | `src/lib/environment.ts` |
 | The robot | `src/three/Mascot/` |
+| Demo video on a featured card | `src/components/CardVideo.tsx` |
 | Project visuals (radar, depth, forecast, orbit, arcade, swipe deck, vault, sequence, civic) | `src/components/motifs/` |
 | Project modal | `src/sections/ProjectCase.tsx`, `src/components/ProjectMedia.tsx` |
 | Sound synth (click/chirp/boing/…) | `src/audio/synth.ts` |
@@ -65,7 +66,9 @@ Everything written on the site comes from `src/content/`. Empty strings and empt
 media: { youtube: 'uufrmJR8MEI' }
 ```
 
-A file of your own works too: put it in `public/videos/` and use `media: { video: '/videos/onyx.mp4', poster: '/videos/onyx.jpg' }`. Add `credit: '…'` to name who made the voice or music; it shows under the video. Add `tall: true` for an upright video. Until a project has footage, its modal shows the live visual, labelled as an illustration.
+A file of your own works too: put it in `public/videos/` and use `media: { video: '/videos/onyx.mp4', poster: '/videos/onyx.jpg' }`. Add `credit: '…'` to name who made the voice or music; it shows under the video. Add `loop: '/videos/onyx-card.mp4'`, a smaller cut without sound, for a featured project: its card plays that one and the modal keeps the full file. Add `tall: true` for an upright video. Until a project has footage, its modal shows the live visual, labelled as an illustration.
+
+On a featured project the demo also plays on the card, silent and without controls, while the card is in view. A YouTube demo works there too, but its own file starts faster and carries nothing of YouTube's.
 
 **Screenshots.** Put the files in `public/shots/<project id>/` and list them:
 
