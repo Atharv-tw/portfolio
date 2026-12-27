@@ -33,7 +33,7 @@ function youtubeEmbed(id: string, autoplay: boolean) {
  *   media: { shots: [{ src: '/shots/<id>/…', alt }] }   screenshots
  */
 export default function ProjectMedia({ project }: { project: Project }) {
-  const { youtube, video, poster } = project.media
+  const { youtube, video, poster, credit } = project.media
   const reduced = usePrefersReducedMotion()
   const footage = Boolean(youtube || video)
   const still = footage ? undefined : stageShot(project)
@@ -80,8 +80,11 @@ export default function ProjectMedia({ project }: { project: Project }) {
             watch with sound on YouTube ↗
           </a>
         </figcaption>
+      ) : video ? (
+        <figcaption className="case-media-note mono-label">
+          Playing muted, on a loop — unmute it for sound{credit && `. ${credit}`}
+        </figcaption>
       ) : (
-        !video &&
         !still && (
           <figcaption className="case-media-note mono-label">
             Illustrative visual

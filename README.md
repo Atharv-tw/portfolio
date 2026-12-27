@@ -65,7 +65,7 @@ Everything written on the site comes from `src/content/`. Empty strings and empt
 media: { youtube: 'uufrmJR8MEI' }
 ```
 
-A file of your own works too: put it in `public/videos/` and use `media: { video: '/videos/onyx.mp4', poster: '/videos/onyx.jpg' }`. Until a project has footage, its modal shows the live visual, labelled as an illustration.
+A file of your own works too: put it in `public/videos/` and use `media: { video: '/videos/onyx.mp4', poster: '/videos/onyx.jpg' }`. Add `credit: '…'` to name who made the voice or music; it shows under the video. Until a project has footage, its modal shows the live visual, labelled as an illustration.
 
 **Screenshots.** Put the files in `public/shots/<project id>/` and list them:
 

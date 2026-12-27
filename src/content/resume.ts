@@ -110,11 +110,12 @@ export interface Project {
    * Demo footage and screenshots.
    *   youtube: the video id (the part after youtu.be/). Plays muted, on a loop.
    *   video:   or a file of your own: '/videos/onyx.mp4' in `public/videos/`
+   *   credit:  who made the voice or music in `video`, shown under it
    *   shots:   screenshots: files in `public/shots/<id>/`, listed here; `tall: true` for phone screens
    * With no video, the first screenshot takes the big stage in the modal. With
    * neither, the modal shows the live visual in its place.
    */
-  media: { youtube?: string; video?: string; poster?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
+  media: { youtube?: string; video?: string; poster?: string; credit?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
 }
 
 export const projects: Project[] = [
@@ -221,8 +222,76 @@ export const projects: Project[] = [
     media: { youtube: 'uufrmJR8MEI' },
   },
   {
-    id: 'netwm',
+    id: 'vault',
     index: '02',
+    name: 'Shared Memory Vault',
+    kind: 'Memory skill for AI agents',
+    year: '2026',
+    tier: 'featured',
+    accent: '#f2541b',
+    stage: '#170a04',
+    motif: 'memory',
+    statement: 'One memory your agents share.',
+    summary:
+      'A free skill that keeps your rules, decisions, goals and finished work in plain Markdown. Correct one agent, and the others can follow it.',
+    overview: [
+      'Every new agent session starts from zero. It does not know who you are, what you decided last week or what you already corrected.',
+      'Shared Memory Vault is a free, open-source skill that gives your coding agents one memory: a folder of Markdown notes on your own computer. They read it when they start work and add to it as they go, so a correction made in one agent can be followed by the rest.',
+    ],
+    built: [
+      'Setup in one conversation: say “Set up my Vault” and the agent asks a few short questions, creates the notes and connects itself and the other agents you name.',
+      'Rules that stick: correct an agent and it offers to save the correction, for one project or for all of them. Nothing is saved until you agree, and a rule that is replaced is kept with its date.',
+      'Work logs by default: a finished task becomes a dated line in that project’s note. You can turn it off for any project.',
+      'New projects join in: in a folder it does not know, the agent does the task first, then offers to add the project. Say no and it does not ask again.',
+      'Decisions with their reasons: one without a reason waits under “Needs a reason” instead of getting an invented one.',
+      '“Review my Vault”: one page of quiet projects, untouched goals, decisions with no reason and broken links.',
+      'An optional logging check for Codex and Claude Code, in Python with no dependencies: it asks once if files changed and nothing was logged.',
+    ],
+    why: 'An agent is only as useful as what it knows about the person it works for. This keeps that in files you own and can read, with no account and no server, so you explain yourself once and not once per agent.',
+    results: [
+      { value: '10 / 10', label: 'new Codex sessions followed a saved rule nobody mentioned; without it, 0 of 3 did' },
+      { value: '20 / 20', label: 'statements filed in the right place in Codex, with no invented reasons' },
+      { value: '4 / 4', label: 'sessions in newly added projects logged their work, across Codex, OpenCode and Antigravity' },
+      { value: '9 / 11', label: 'sessions in an unknown project offered to add it' },
+      { value: '37', label: 'automated tests for the script and the starter notes' },
+    ],
+    topics: ['Agent Skills', 'Markdown', 'Python', 'Claude Code', 'Codex', 'OpenCode', 'Antigravity'],
+    links: {
+      repo: 'https://github.com/Atharv-tw/shared-memory-vault',
+      live: 'https://atharv-tw.github.io/shared-memory-vault/',
+      caseStudy: '',
+    },
+    media: {
+      video: '/videos/shared-memory-vault.mp4',
+      poster: '/videos/shared-memory-vault.webp',
+      credit: 'Voice and sound effects by ElevenLabs',
+      shots: [
+        {
+          src: '/shots/shared-memory-vault/one-memory.webp',
+          alt: 'One memory your agents share: a Rules.md note and a project note with its decisions, goals and log',
+        },
+        {
+          src: '/shots/shared-memory-vault/rule.webp',
+          alt: 'Codex is corrected on spelling, offers to save the rule, and it appears in Rules.md',
+        },
+        {
+          src: '/shots/shared-memory-vault/agents.webp',
+          alt: 'Codex and OpenCode, each in a new session, both add type hints because of one saved rule',
+        },
+        {
+          src: '/shots/shared-memory-vault/new-project.webp',
+          alt: 'Antigravity finishes a task in a new folder, offers to add the project, then logs the work',
+        },
+        {
+          src: '/shots/shared-memory-vault/review.webp',
+          alt: 'A review page listing a quiet project, an untouched goal, a decision with no reason and questions to answer',
+        },
+      ],
+    },
+  },
+  {
+    id: 'netwm',
+    index: '03',
     name: 'NETWM',
     kind: 'Network attack forecasting',
     year: '2026',
@@ -318,72 +387,6 @@ export const projects: Project[] = [
     media: { youtube: '9HpoNZa3afw' },
   },
   {
-    id: 'vault',
-    index: '03',
-    name: 'Vault',
-    kind: 'Shared memory for AI agents',
-    year: '2026',
-    tier: 'featured',
-    accent: '#6fd943',
-    stage: '#07130a',
-    motif: 'memory',
-    statement: 'A private second brain your agents share.',
-    summary:
-      'Say or write anything into a diary. Every night it becomes Markdown memory and a planned day, shared by Claude Code, Codex and any MCP agent.',
-    overview: [
-      'Every new agent session starts from zero. It does not know who you are, what you are working on or what you decided last week.',
-      'Vault is a private second brain your agents share. You write or say anything into a diary, from the phone, the laptop or the terminal. Every night your agent files it into a memory of plain Markdown notes (who you are, your goals, projects, people, what you learned and decided) and plans your next day around how you actually live. Claude Code, Codex and any MCP agent read the same memory and the same plan.',
-    ],
-    built: [
-      'Capture from anywhere: a command line, an Android app with home-screen widgets, a Linux desktop app and a GNOME top-bar widget. Everything works offline.',
-      'Speech written down on the device by an open-source Whisper model: no key, no account, nothing you say leaves the phone.',
-      'A nightly routine, a Claude Code session in the cloud that runs with the laptop off: it files the day’s diary into the vault, turns every commitment into a task with its deadline, plans tomorrow and writes a morning page.',
-      'Memory as plain Markdown notes in your own git repository, on the LLM Wiki pattern: your exact words that never change, filed notes the agents keep current, and a schema every agent follows. A correction becomes a line in Rules.md, so a mistake fixed once stays fixed.',
-      'Planning with hard rules checked by code, not trusted to the model: deadlines never move silently, protected routines stay on their day, and no day is planned past 75% of the time you really have.',
-      'One memory shared over MCP: a tool server with memory and day tools, plus three agent skills, connected to Claude Code or Codex in a five-question setup.',
-      'Sync through your own Supabase project, with row-level security keeping each user’s rows apart. No paid AI API: your agents run on your own Claude or Codex account.',
-    ],
-    why: 'An agent is only as useful as what it knows about the person it works for. Vault keeps that in notes you own and lets every agent read them, so none of them starts from zero and each one makes the next more personal.',
-    results: [
-      { value: '27', label: 'MCP tools: 10 for memory, 17 for the day' },
-      { value: '5', label: 'ways in: CLI, Android app, Linux desktop app, GNOME top-bar widget, MCP server' },
-      { value: '3', label: 'agent skills: vault context, daily briefing, diary filing' },
-      { value: '75%', label: 'of the time you really have, the most a day is planned to, checked in code' },
-      { value: '120', label: 'automated tests across the CLI, the core and the app' },
-      { value: '64', label: 'commits in under four weeks' },
-    ],
-    topics: ['Dart', 'Flutter', 'MCP', 'Claude Code', 'Supabase', 'On-device Whisper', 'Markdown + git'],
-    links: { repo: 'https://github.com/Atharv-tw/vault-app', live: 'https://atharv-tw.github.io/vault-app/', caseStudy: '' },
-    media: {
-      shots: [
-        {
-          src: '/shots/vault/desktop.webp',
-          alt: 'The Vault desktop app on the Brain tab: this morning’s page, goals and projects',
-        },
-        {
-          src: '/shots/vault/brain.webp',
-          tall: true,
-          alt: 'The Brain tab on the phone: this morning’s page, goals and projects',
-        },
-        {
-          src: '/shots/vault/today.webp',
-          tall: true,
-          alt: 'The To-do tab on the phone: an activity grid, the task on now with a progress ring, and the timeline',
-        },
-        {
-          src: '/shots/vault/diary.webp',
-          tall: true,
-          alt: 'The Diary tab on the phone: counts for today and the week, filters, and today’s entries on a timeline',
-        },
-        {
-          src: '/shots/vault/profile.webp',
-          tall: true,
-          alt: 'The Profile tab on the phone: what the notes say about you, habits, screen time, sync and voice',
-        },
-      ],
-    },
-  },
-  {
     id: 'onyx',
     index: '04',
     name: 'Onyx',
@@ -419,8 +422,74 @@ export const projects: Project[] = [
     media: { youtube: 'yADRor3sAJU' },
   },
   {
-    id: 'health-companion',
+    id: 'vault-app',
     index: '05',
+    name: 'Vault app',
+    kind: 'Diary, day planner and agent memory',
+    year: '2026',
+    tier: 'archive',
+    accent: '#6fd943',
+    stage: '#07130a',
+    motif: 'memory',
+    statement: 'A private second brain your agents share.',
+    summary:
+      'Say or write anything into a diary. Every night it becomes Markdown memory and a planned day, shared by Claude Code, Codex and any MCP agent.',
+    overview: [
+      'Every new agent session starts from zero. It does not know who you are, what you are working on or what you decided last week.',
+      'Vault is a private second brain your agents share. You write or say anything into a diary, from the phone, the laptop or the terminal. Every night your agent files it into a memory of plain Markdown notes (who you are, your goals, projects, people, what you learned and decided) and plans your next day around how you actually live. Claude Code, Codex and any MCP agent read the same memory and the same plan.',
+    ],
+    built: [
+      'Capture from anywhere: a command line, an Android app with home-screen widgets, a Linux desktop app and a GNOME top-bar widget. Everything works offline.',
+      'Speech written down on the device by an open-source Whisper model: no key, no account, nothing you say leaves the phone.',
+      'A nightly routine, a Claude Code session in the cloud that runs with the laptop off: it files the day’s diary into the vault, turns every commitment into a task with its deadline, plans tomorrow and writes a morning page.',
+      'Memory as plain Markdown notes in your own git repository, on the LLM Wiki pattern: your exact words that never change, filed notes the agents keep current, and a schema every agent follows. A correction becomes a line in Rules.md, so a mistake fixed once stays fixed.',
+      'Planning with hard rules checked by code, not trusted to the model: deadlines never move silently, protected routines stay on their day, and no day is planned past 75% of the time you really have.',
+      'One memory shared over MCP: a tool server with memory and day tools, plus three agent skills, connected to Claude Code or Codex in a five-question setup.',
+      'Sync through your own Supabase project, with row-level security keeping each user’s rows apart. No paid AI API: your agents run on your own Claude or Codex account.',
+    ],
+    why: 'An agent is only as useful as what it knows about the person it works for. Vault keeps that in notes you own and lets every agent read them, so none of them starts from zero and each one makes the next more personal.',
+    results: [
+      { value: '27', label: 'MCP tools: 10 for memory, 17 for the day' },
+      { value: '5', label: 'ways in: CLI, Android app, Linux desktop app, GNOME top-bar widget, MCP server' },
+      { value: '3', label: 'agent skills: vault context, daily briefing, diary filing' },
+      { value: '75%', label: 'of the time you really have, the most a day is planned to, checked in code' },
+      { value: '120', label: 'automated tests across the CLI, the core and the app' },
+      { value: '64', label: 'commits in under four weeks' },
+    ],
+    topics: ['Dart', 'Flutter', 'MCP', 'Claude Code', 'Supabase', 'On-device Whisper', 'Markdown + git'],
+    links: { repo: 'https://github.com/Atharv-tw/vault-app', live: '', caseStudy: '' },
+    media: {
+      shots: [
+        {
+          src: '/shots/vault/desktop.webp',
+          alt: 'The Vault desktop app on the Brain tab: this morning’s page, goals and projects',
+        },
+        {
+          src: '/shots/vault/brain.webp',
+          tall: true,
+          alt: 'The Brain tab on the phone: this morning’s page, goals and projects',
+        },
+        {
+          src: '/shots/vault/today.webp',
+          tall: true,
+          alt: 'The To-do tab on the phone: an activity grid, the task on now with a progress ring, and the timeline',
+        },
+        {
+          src: '/shots/vault/diary.webp',
+          tall: true,
+          alt: 'The Diary tab on the phone: counts for today and the week, filters, and today’s entries on a timeline',
+        },
+        {
+          src: '/shots/vault/profile.webp',
+          tall: true,
+          alt: 'The Profile tab on the phone: what the notes say about you, habits, screen time, sync and voice',
+        },
+      ],
+    },
+  },
+  {
+    id: 'health-companion',
+    index: '06',
     name: 'AI Health Companion',
     kind: 'Multi-agent AI for health',
     year: '2026',
@@ -460,7 +529,7 @@ export const projects: Project[] = [
   },
   {
     id: 'finstar',
-    index: '06',
+    index: '07',
     name: 'Finstar',
     kind: 'Gamified finance education for teens',
     year: '2025',
@@ -493,7 +562,7 @@ export const projects: Project[] = [
   },
   {
     id: 'codeswipe',
-    index: '07',
+    index: '08',
     name: 'Codeswipe',
     kind: 'Swipe-based developer collaboration platform',
     year: '2025',
@@ -533,7 +602,7 @@ export const projects: Project[] = [
   },
   {
     id: 'healthvault',
-    index: '08',
+    index: '09',
     name: 'HealthVault',
     kind: 'Zero-knowledge encrypted health records',
     year: '2025',
@@ -567,7 +636,7 @@ export const projects: Project[] = [
   },
   {
     id: 'outreach',
-    index: '09',
+    index: '10',
     name: 'Outreach',
     kind: 'Personal cold email, with limits built in',
     year: '2026',
@@ -608,7 +677,7 @@ export const projects: Project[] = [
   },
   {
     id: 'civic-setu',
-    index: '10',
+    index: '11',
     name: 'Civic Setu',
     kind: 'Civic issue reporting for Jharkhand',
     year: '2025',

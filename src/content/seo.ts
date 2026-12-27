@@ -166,6 +166,7 @@ function projectHtml(p: Project) {
     p.links.caseStudy && `<a href="${esc(p.links.caseStudy)}">Case study</a>`,
   ].filter(Boolean)
   if (p.media.youtube) links.push(`<a href="https://youtu.be/${esc(p.media.youtube)}">Demo video</a>`)
+  if (p.media.video) links.push(`<a href="${esc(p.media.video)}">Demo video</a>`)
   // the technical sections: specs and points as lists, a table as a real table
   const deep = (p.deep ?? []).map((d) =>
     [

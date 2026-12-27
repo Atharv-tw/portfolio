@@ -4,14 +4,14 @@ import { useMotifCanvas, type MotifCtx } from './useMotifCanvas'
 const MONO = '"JetBrains Mono Variable", monospace'
 const ink = (a: number) => `rgba(244,244,246,${a})`
 
-/** what is said into the diary, and the note each part is filed into */
-const DIARY: [string, number][] = [
-  ['Training for a half marathon.', 0],
-  ['Methods section done.', 1],
-  ['Priya wants it by Friday.', 2],
-  ['Dropping experiment two.', 3],
+/** what is said to an agent, and the part of the memory each line is filed into */
+const SAID: [string, number][] = [
+  ['Use British spelling in our docs.', 0],
+  ['Fixed the empty-note crash.', 1],
+  ['SQLite, so no server to run.', 2],
+  ['Dark mode later.', 3],
 ]
-const CARDS = ['ME', 'PROJECTS', 'PEOPLE', 'DECISIONS']
+const CARDS = ['RULES', 'LOG', 'DECISIONS', 'GOALS']
 /** what each note already held: lines only, drawn as bars */
 const HELD = [
   [0.78, 0.52],
@@ -25,14 +25,14 @@ const AGENTS = [
   { name: 'CODEX', reads: [0, 2, 3] },
 ]
 
-const TYPE = 0.5 // the diary line starts typing
+const TYPE = 0.5 // the line starts typing
 const CPS = 40 // characters a second
-const FILE = 3.4 // the night's filing: each part leaves for its note
+const FILE = 3.4 // the filing: each part leaves for its note
 const FLY = 0.8
 const READ = 6.1 // the agents open the notes
 const VISIT = 1 // one note: get there, read it
 const LOOP = 11
-const STEPS = ['CAPTURE', 'FILE', 'READ']
+const STEPS = ['SAY', 'FILE', 'READ']
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const ease = (x: number) => {
@@ -41,10 +41,10 @@ const ease = (x: number) => {
 }
 
 /**
- * Vault — a diary line types itself in, overnight each part is filed into the
- * note it belongs to, then two agents read the same notes. Illustrative only.
+ * Shared Memory Vault — what you tell one agent types itself in, each part is
+ * filed into the note it belongs to, then two agents read the same notes. Illustrative only.
  */
-export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
+export default function Memory({ accent = '#f2541b' }: { accent?: string }) {
   const draw = useCallback(
     ({ c, w, h, t }: MotifCtx) => {
       const T = t % LOOP
@@ -54,10 +54,10 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
 
       c.textBaseline = 'middle'
 
-      // ---- the diary line, laid out word by word so it wraps on a narrow tile ----
+      // ---- the line, laid out word by word so it wraps on a narrow tile ----
       const tf = Math.max(9.5, Math.min(13, w * 0.026))
-      const diaryY = 24 + fs * 2.6
-      const textTop = diaryY + fs * 2
+      const saidY = 24 + fs * 2.6
+      const textTop = saidY + fs * 2
       const lineH = tf * 1.6
       c.font = `500 ${tf}px ${MONO}`
       const space = c.measureText(' ').width
@@ -65,7 +65,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
       let wx = pad
       let wl = 0
       let at = 0
-      DIARY.forEach(([text, part]) => {
+      SAID.forEach(([text, part]) => {
         for (const word of text.split(' ')) {
           const ww = c.measureText(word).width
           if (wx > pad && wx + ww > w - pad) {
@@ -132,7 +132,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
         c.fillStyle = read ? ink(0.9) : ink(0.62)
         c.fillText(title, cardX(i) + 2, y0 - fs * 1.4)
 
-        // what it held before tonight, then the new line
+        // what it held before, then the new line
         const full = cw - inset * 2
         HELD[i].forEach((len, s) => {
           c.fillStyle = ink(read ? 0.7 : 0.4)
@@ -150,7 +150,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
         }
       })
 
-      // ---- the diary text: typed, lit as each part leaves, then kept as it was said ----
+      // ---- the text: typed, lit as each part leaves, then kept as it was said ----
       const typed = (T - TYPE) * CPS
       c.font = `500 ${tf}px ${MONO}`
       c.textAlign = 'left'
@@ -173,7 +173,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
       c.globalAlpha = 1
 
       // ---- filing: each part flies from where it was said to its note ----
-      DIARY.forEach(([, part]) => {
+      SAID.forEach(([, part]) => {
         const p = (T - (FILE + part * 0.45)) / FLY
         if (p <= 0 || p >= 1) return
         const mine = words.filter((word) => word.part === part)
@@ -243,7 +243,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
       c.fillStyle = ink(0.7)
       c.fillText('ONE MEMORY  ·  EVERY AGENT READS IT', 34, 25)
       c.fillStyle = ink(0.45)
-      c.fillText('DIARY', pad, diaryY)
+      c.fillText('YOU SAY', pad, saidY)
 
       // ---- where the story is ----
       const step = T < FILE ? 0 : T < READ ? 1 : 2
@@ -267,7 +267,7 @@ export default function Memory({ accent = '#6fd943' }: { accent?: string }) {
     <canvas
       ref={useMotifCanvas(draw, undefined, 7.85)}
       className="motif-canvas"
-      aria-label="A diary line is typed, its parts are filed into four notes (me, projects, people, decisions), then two agents read from the same notes"
+      aria-label="What you tell an agent is typed, its parts are filed into four notes (rules, log, decisions, goals), then two agents read from the same notes"
     />
   )
 }
