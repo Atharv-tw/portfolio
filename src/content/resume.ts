@@ -110,13 +110,14 @@ export interface Project {
    * Demo footage and screenshots.
    *   youtube: the video id (the part after youtu.be/). Plays muted, on a loop.
    *   video:   or a file of your own: '/videos/onyx.mp4' in `public/videos/`
+   *   loop:    a lighter, silent cut of `video` for the project's card, which plays by itself
    *   tall:    the `video` is upright, so a narrow screen gives it an upright frame
    *   credit:  who made the voice or music in `video`, shown under it
    *   shots:   screenshots: files in `public/shots/<id>/`, listed here; `tall: true` for phone screens
    * With no video, the first screenshot takes the big stage in the modal. With
    * neither, the modal shows the live visual in its place.
    */
-  media: { youtube?: string; video?: string; poster?: string; tall?: boolean; credit?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
+  media: { youtube?: string; video?: string; loop?: string; poster?: string; tall?: boolean; credit?: string; shots?: { src: string; alt: string; tall?: boolean }[] }
 }
 
 export const projects: Project[] = [
@@ -264,6 +265,7 @@ export const projects: Project[] = [
     },
     media: {
       video: '/videos/shared-memory-vault.mp4',
+      loop: '/videos/shared-memory-vault-card.mp4',
       poster: '/videos/shared-memory-vault.webp',
       credit: 'Voice and sound effects by ElevenLabs',
       shots: [
@@ -455,6 +457,7 @@ export const projects: Project[] = [
     links: { repo: '', live: '', caseStudy: '' },
     media: {
       video: '/videos/amigo.mp4',
+      loop: '/videos/amigo-card.mp4',
       poster: '/videos/amigo.webp',
       tall: true,
       credit: 'Voice and sound effects by ElevenLabs',
